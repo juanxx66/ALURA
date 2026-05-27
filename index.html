@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Sementes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 450px;
+            width: 100%;
+            padding: 40px 30px;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #4a5568;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #2d3748;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: #2ecc71;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #2ecc71;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #2ecc71;
+            display: none;
+        }
+
+        .result-box h3 {
+            font-size: 1rem;
+            color: #4a5568;
+            margin-bottom: 5px;
+        }
+
+        .result-box p {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Calculadora de Sementes</h1>
+    <p class="subtitle">Planeje a sua semeadura de forma simples</p>
+
+    <div class="input-group">
+        <label for="area">Área do plantio (m²):</label>
+        <input type="number" id="area" placeholder="Ex: 500" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="densidade">Sementes por m² desejadas:</label>
+        <input type="number" id="densidade" placeholder="Ex: 20" min="0">
+    </div>
+
+    <div class="input-group">
+        <label for="germinacao">Taxa de germinação (%):</label>
+        <input type="number" id="germinacao" placeholder="Ex: 85" min="1" max="100" value="100">
+    </div>
+
+    <button onclick="calcularSementes()">Calcular Total de Sementes</button>
+
+    <div class="result-box" id="resultadoContainer">
+        <h3>Total de sementes necessárias:</h3>
+        <p id="resultado">0</p>
+    </div>
+</div>
+
+<script>
+    function calcularSementes() {
+        const area = parseFloat(document.getElementById('area').value);
+        const densidade = parseFloat(document.getElementById('densidade').value);
+        const germinacao = parseFloat(document.getElementById('germinacao').value);
+        const resultadoContainer = document.getElementById('resultadoContainer');
+        const resultadoTexto = document.getElementById('resultado');
+
+        // Validação simples para evitar campos vazios ou zero
+        if (!area || !densidade || !germinacao || germinacao <= 0) {
+            alert("Por favor, preencha todos os campos com valores válidos.");
+            return;
+        }
+
+        // Fórmula básica: (Área * Densidade) / (Taxa de Germinação em decimal)
+        const taxaDecimal = germinacao / 100;
+        const totalSementes = Math.ceil((area * densidade) / taxaDecimal);
+
+        // Exibe o resultado formatado
+        resultadoTexto.innerHTML = totalSementes.toLocaleString('pt-BR') + " <span style='font-size: 0.9rem; font-weight: normal; color: #7f8c8d;'>sementes</span>";
+        resultadoContainer.style.display = 'block';
+    }
+</script>
+
+</body>
+</html>
